@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神明請示 - 擲茭</title>
+    <!-- 引入 Google Fonts: Noto Sans TC 提供美觀的繁體中文字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 飛翔的小鳥裝飾 (純 CSS 動畫) -->
+    <div class="birds-container">
+        <!-- 小鳥 1 -->
+        <div class="bird bird-1">
+            <svg class="bird-wing" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 10 50 Q 30 30 50 50 Q 70 30 90 50 Q 50 70 10 50" fill="#ffffff" />
+            </svg>
+        </div>
+        <!-- 小鳥 2 -->
+        <div class="bird bird-2">
+            <svg class="bird-wing" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 10 50 Q 30 30 50 50 Q 70 30 90 50 Q 50 70 10 50" fill="#ffffff" />
+            </svg>
+        </div>
+        <!-- 小鳥 3 -->
+        <div class="bird bird-3">
+            <svg class="bird-wing" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 10 50 Q 30 30 50 50 Q 70 30 90 50 Q 50 70 10 50" fill="#ffffff" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Q版媽祖裝飾 -->
+    <img src="img/cute_mazu.png" alt="Q版媽祖" class="mazu-decoration">
+
+    <div class="app-container">
+        <!-- 頂部標題與裝飾 -->
+        <header class="header">
+            <h1 class="main-title">楠梓高中擲茭</h1>
+            <p class="subtitle">虔誠敬告，請示神明指點迷津</p>
+        </header>
+
+        <!-- 擲茭顯示區域 (Glassmorphism 玻璃面板) -->
+        <main class="divination-board">
+            <!-- 顯示兩個茭杯的狀態 (動畫區) -->
+            <div class="bwa-container" id="bwaContainer">
+                <div class="bwa left" id="bwaLeft">
+                    <div class="bwa-inner">
+                        <div class="bwa-front"></div> <!-- 凸面 -->
+                        <div class="bwa-back"></div> <!-- 平面 -->
+                    </div>
+                </div>
+                <div class="bwa right" id="bwaRight">
+                    <div class="bwa-inner">
+                        <div class="bwa-front"></div> <!-- 凸面 -->
+                        <div class="bwa-back"></div> <!-- 平面 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 結果文字顯示 -->
+            <div class="result-text-container">
+                <h2 class="result-text" id="resultText">請點擊按鈕擲茭</h2>
+                <p class="result-desc" id="resultDesc">靜下心來，默念心中的問題...</p>
+            </div>
+
+            <!-- 統計區(歷史紀錄摘要) -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">聖茭</span>
+                    <span class="stat-value" id="statSheng">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">笑茭</span>
+                    <span class="stat-value" id="statXiao">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">陰茭</span>
+                    <span class="stat-value" id="statYin">0</span>
+                </div>
+            </div>
+
+            <!-- 歷史紀錄區 -->
+            <div class="history-container">
+                <div class="history-header">
+                    <h3 class="history-title">擲茭紀錄</h3>
+                </div>
+                <ul class="history-list" id="historyList">
+                    <!-- JS 動態插入紀錄 -->
+                </ul>
+            </div>
+        </main>
+
+        <!-- 互動控制區 -->
+        <footer class="controls">
+            <button class="cast-btn" id="castBtn">
+                <span class="btn-text">虔誠擲茭</span>
+                <div class="btn-glow"></div>
+            </button>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

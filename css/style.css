@@ -1,0 +1,600 @@
+/* -- 基礎重置與變數定義 -- */
+:root {
+    /* 深色主題與暖色系點綴 (紅色代表吉慶與傳統) */
+    --bg-color: #0f172a;
+    --bg-gradient: radial-gradient(circle at top right, #1e1b4b, #0f172a, #000000);
+    --panel-bg: rgba(255, 255, 255, 0.05);
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --primary-color: #e11d48;
+    /* 胭脂紅 */
+    --primary-hover: #be123c;
+    --accent-color: #fbbf24;
+    /* 金黃色，常與神明、吉慶結合 */
+
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+    --shadow-glow: 0 0 25px rgba(225, 29, 72, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    /* 保留漸層作為圖片載入前或載入失敗時的備用背景 */
+    background: var(--bg-gradient);
+    background-image: url('../img/sky_blue_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* -- Q版媽祖裝飾 (雲端融入版) -- */
+.mazu-decoration {
+    position: fixed;
+    /* 調整至較上方，使其像是從天際/雲朵降臨 */
+    right: 10%;
+    top: 15%;
+    width: 180px;
+    height: auto;
+    z-index: 1;
+    /* 降至主面板後方、小鳥前方，增加景深融入感 */
+    /* 讓她的色彩及光暈融入天藍色系，降低光暈範圍 */
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4)) drop-shadow(0 5px 10px rgba(135, 206, 235, 0.3));
+    animation: floatGlowInSky 8s ease-in-out infinite;
+    pointer-events: none;
+    /* 取消刺眼的混色，回歸單純的半透明融入 */
+    opacity: 0.95;
+    mix-blend-mode: normal;
+    /* 使用遮罩 (Masking) 保留原色：讓圖片中心保持完全不透明，外圍逐漸變成透明以裁掉黑邊與生硬邊界 */
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 75%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 75%);
+}
+
+@media (min-width: 1024px) {
+    .mazu-decoration {
+        width: 280px;
+        right: 15%;
+        top: 10%;
+    }
+}
+
+/* 天空懸浮與溫和聖光動畫 */
+@keyframes floatGlowInSky {
+    0% {
+        transform: translateY(0px) rotate(-1deg);
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4)) drop-shadow(0 5px 10px rgba(135, 206, 235, 0.3));
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(1deg);
+        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6)) drop-shadow(0 10px 15px rgba(135, 206, 235, 0.4));
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translateY(0px) rotate(-1deg);
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4)) drop-shadow(0 5px 10px rgba(135, 206, 235, 0.3));
+        opacity: 0.85;
+    }
+}
+
+/* -- 背景小鳥飛翔動畫 -- */
+.birds-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    /* 放置於背景與主面板之間 */
+    overflow: hidden;
+}
+
+.bird {
+    position: absolute;
+    /* 外層負責位移飛翔軌跡 */
+    animation: fly 20s linear infinite;
+    opacity: 0.9;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.bird-wing {
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    /* 內層負責拍打翅膀 */
+    animation: flap 0.8s ease-in-out infinite alternate;
+}
+
+/* 讓三隻鳥在不同的高度、時間飛過 */
+.bird-1 {
+    top: 15%;
+    left: -15vw;
+    width: 50px;
+    height: 50px;
+    animation-duration: 18s;
+    animation-delay: 0s;
+}
+
+.bird-1 .bird-wing {
+    animation-duration: 0.9s;
+}
+
+.bird-2 {
+    top: 30%;
+    left: -15vw;
+    width: 35px;
+    height: 35px;
+    animation-duration: 25s;
+    animation-delay: 4s;
+}
+
+.bird-2 .bird-wing {
+    animation-duration: 1.2s;
+}
+
+.bird-3 {
+    top: 10%;
+    left: -15vw;
+    width: 25px;
+    height: 25px;
+    animation-duration: 35s;
+    animation-delay: 8s;
+}
+
+.bird-3 .bird-wing {
+    animation-duration: 1.5s;
+}
+
+/* 橫向與微向上飛翔的軌跡 */
+@keyframes fly {
+    0% {
+        transform: translate(-10vw, 50px) scaleX(1);
+    }
+
+    100% {
+        transform: translate(120vw, -100px) scaleX(1);
+    }
+}
+
+/* SVG翅膀的簡易變形/拍打感 (利用縮放Y軸) */
+@keyframes flap {
+    0% {
+        transform: scaleY(1.2);
+    }
+
+    100% {
+        transform: scaleY(0.4);
+    }
+}
+
+/* -- 佈局容器 -- */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    /* 模擬手機或窄版小面板 */
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* -- 標題區 -- */
+.header {
+    text-align: center;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-main);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    /* 文字透光漸層效果 */
+    background: linear-gradient(to right, #ffffff, var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* -- 主面板 (Glassmorphism) -- */
+.divination-board {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1s ease-out 0.2s both;
+}
+
+/* 面板內部的微光裝飾 */
+.divination-board::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* -- 茭杯動畫區 -- */
+.bwa-container {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    perspective: 1000px;
+    height: 120px;
+    align-items: center;
+}
+
+.bwa {
+    width: 60px;
+    height: 110px;
+    position: relative;
+}
+
+/* 茭杯核心物件 */
+.bwa-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.bwa-front,
+.bwa-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+    /* 類似半月形的輪廓 */
+}
+
+/* 凸面 (陰) - 紅色帶陰影立體感 */
+.bwa-front {
+    background: linear-gradient(135deg, #ef4444, #9f1239);
+    box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.4), inset 5px 5px 15px rgba(255, 255, 255, 0.2);
+    transform: rotateY(0deg);
+}
+
+/* 平面 (平) - 木質/淺色平面狀 */
+.bwa-back {
+    background: linear-gradient(135deg, #fcd34d, #d97706);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    transform: rotateY(180deg);
+    /* 加上木紋或淺色的視覺感 */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 狀態類別的旋轉 */
+.bwa.is-flat .bwa-inner {
+    transform: rotateY(180deg) rotateZ(-10deg);
+}
+
+.bwa.is-round .bwa-inner {
+    transform: rotateY(0deg) rotateZ(10deg);
+}
+
+/* 投擲中的瘋狂旋轉動畫 (動態添加) */
+@keyframes tumble {
+    0% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+
+    25% {
+        transform: translateY(-30px) rotateX(180deg) rotateY(90deg) rotateZ(45deg);
+    }
+
+    50% {
+        transform: translateY(-50px) rotateX(360deg) rotateY(180deg) rotateZ(90deg);
+    }
+
+    75% {
+        transform: translateY(-20px) rotateX(540deg) rotateY(270deg) rotateZ(135deg);
+    }
+
+    100% {
+        transform: translateY(0) rotateX(720deg) rotateY(360deg) rotateZ(180deg);
+    }
+
+    /* 最終會被 JS 的 inline樣式替換 */
+}
+
+.bwa.is-casting .bwa-inner {
+    animation: tumble 0.6s ease-in-out infinite;
+}
+
+/* -- 結果文字區 -- */
+.result-text-container {
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.result-text {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(251, 191, 36, 0.6);
+    transition: all 0.3s ease;
+}
+
+.result-desc {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* -- 統計區塊 -- */
+.stats-container {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--panel-border);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--text-main);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* -- 控制按鈕區 -- */
+.controls {
+    display: flex;
+    justify-content: center;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.cast-btn {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 1rem 3rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.1em;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cast-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), 0 0 35px rgba(225, 29, 72, 0.6);
+}
+
+.cast-btn:active {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.cast-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 按鈕上的閃爍光波 */
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.cast-btn:hover .btn-glow {
+    left: 150%;
+    transition: left 0.7s ease-in-out;
+}
+
+/* -- 基礎動畫 -- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 顯示結果時的彈跳動畫 (套用於 result-text) */
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-pop {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* -- 歷史紀錄區 -- */
+.history-container {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--panel-border);
+    display: flex;
+    flex-direction: column;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.history-title {
+    font-size: 1rem;
+    color: var(--text-main);
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.history-list {
+    list-style: none;
+    max-height: 140px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* 滾動條美化 */
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    animation: fadeInDown 0.3s ease-out forwards;
+    border-left: 3px solid transparent;
+}
+
+.history-item.sheng {
+    border-left-color: #22c55e;
+}
+
+.history-item.xiao {
+    border-left-color: #fbbf24;
+}
+
+.history-item.yin {
+    border-left-color: #ef4444;
+}
+
+.history-time {
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-family: monospace;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.history-result {
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
